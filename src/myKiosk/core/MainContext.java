@@ -1,4 +1,4 @@
-package core;
+package myKiosk.core;
 
 public class MainContext {
 }

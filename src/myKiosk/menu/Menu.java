@@ -1,4 +1,4 @@
-package menu;
+package myKiosk.menu;
 
 public class Menu {
 }
