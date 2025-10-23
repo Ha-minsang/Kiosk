@@ -1,6 +1,8 @@
 package myKiosk.core;
 
+import myKiosk.menu.Menu;
 import myKiosk.menu.MenuItem;
+import myKiosk.menu.MenuManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,30 +10,44 @@ import java.util.Scanner;
 
 public class Kiosk {
     Scanner sc = new Scanner(System.in);
-    List<MenuItem> menuItems;
-    public Kiosk(List<MenuItem> menuItems) {
-        this.menuItems = menuItems;
-    }
+    InputManager inputManager = new InputManager();
+    MenuManager menuManager = new MenuManager();
 
-    public void start(String[] menuNames, double[] menuPrices, String[] menuDescription) {
-        int menu = 1;
-        for (int i = 0; i < menuNames.length; i++) {
-            menuItems.add(new MenuItem(menuNames[i], menuPrices[i], menuDescription[i]));
+    public void start() {
+        System.out.println("[Main Menu]");
+        menuManager.setupMenuList();
+        List<MenuItem> burger = menuManager.getBurgerList();
+        List<MenuItem> drink = menuManager.getDrinkList();
+        List<MenuItem> side = menuManager.getSideList();
+        List<Menu> menus = menuManager.getMenuList();
+        List<MenuItem> choiceMenu = new ArrayList<>();
+
+        for (int i = 0; i < menus.size(); i++) {
+            System.out.println(i + 1 + ". " + menus.get(i).getCategoryName());
         }
 
-        while (menu != 0) {
-            for (int i = 0; i < menuNames.length; i++) {
-                System.out.println(menuItems.get(i).printMenu(i));
-            }
-            System.out.print("0. 종료   | 종료\n원하시는 메뉴를 선택해주세요: ");
-            menu = sc.nextInt();
-            try {
-                System.out.println(menuItems.get(menu - 1).printChoice());
-            } catch (IndexOutOfBoundsException e) {
-                System.out.println("화면에 표시된 메뉴중 선택하여 주세요.");
-            }
-            }
-        System.out.println("키오스크를 종료 합니다.");
+        System.out.print("메뉴를 선택해주세요: ");
+        int categoryChoice = inputManager.selectMenu(3);
 
+        if (categoryChoice == 1) {
+            choiceMenu = burger;
+        } else if (categoryChoice == 2) {
+            choiceMenu =drink;
+        }  else if (categoryChoice == 3) {
+            choiceMenu = side;
+        }
+
+        for (int i = 0; i < choiceMenu.size(); i++) {
+            System.out.printf("\n%-2d. %-15s  | %6.1f   | %s"
+                    , i + 1
+                    , choiceMenu.get(i).getName()
+                    , choiceMenu.get(i).getPrice()
+                    , choiceMenu.get(i).getDescription());
+        }
+        System.out.print("메뉴를 선택해주세요: ");
+        int menuChoice = inputManager.selectMenu(choiceMenu.size()+1);
+        System.out.println("선택하신 메뉴 입니다."
+                + "\n이름: " + choiceMenu.get(menuChoice).getName()
+                + "\n가격: " + choiceMenu.get(menuChoice).getPrice());
     }
 }
