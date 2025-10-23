@@ -12,7 +12,7 @@ public class Cart {
         this.cart.add(menuItem);
     }
 
-    public void clearCart(String name) {
+    public void clearCart() {
         this.cart.clear();
     }
 
