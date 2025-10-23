@@ -47,7 +47,6 @@ public class MenuManager {
     }
 
     public List<MenuItem> getBurgerList(){
-        System.out.println(burgerList.toString());
         return this.burgerList.menuItems;
     }
 
