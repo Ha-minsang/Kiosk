@@ -46,14 +46,15 @@ public class Kiosk {
                         , selectedCategory.get(i).getPrice()
                         , selectedCategory.get(i).getDescription());
             }
-            System.out.print("주문하실 메뉴를 선택해주세요: ");
-            int inputItemNum = inputManager.selectMenu(selectedCategory.size() + 1);
+            System.out.print("\n주문하실 메뉴를 선택해주세요: ");
+            int inputItemNum = inputManager.selectMenu(selectedCategory.size());
             MenuItem selectedItem = selectedCategory.get(inputItemNum - 1);
             System.out.print("선택하신 메뉴 입니다."
                     + "\n이름: " + selectedItem.getName()
                     + "\n가격: " + selectedItem.getPrice()
                     + "\n장바구니에 추가 하시겠습니까?"
-                     + "\n 1.Yes    2.No");
+                    + "\n 1.Yes    2.No"
+                    +"\n 숫자를 입력해주세요: ");
             int cartChoice = inputManager.selectMenu(2);
             if (cartChoice == 1) {
                 cart.addCart(selectedItem);
