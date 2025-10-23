@@ -1,16 +1,16 @@
 package myKiosk.core;
 
+import myKiosk.cart.Cart;
 import myKiosk.menu.Menu;
 import myKiosk.menu.MenuItem;
 import myKiosk.menu.MenuManager;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 public class Kiosk {
     InputManager inputManager = new InputManager();
     MenuManager menuManager = new MenuManager();
+    Cart cart = new Cart();
 
     public void start() {
         menuManager.setupMenuList();
@@ -18,7 +18,7 @@ public class Kiosk {
         List<MenuItem> drink = menuManager.getDrinkList();
         List<MenuItem> side = menuManager.getSideList();
         List<Menu> menus = menuManager.getMenuList();
-        List<MenuItem> choiceMenu = new ArrayList<>();
+        List<MenuItem> selectedCategory = new ArrayList<>();
 
         while (true) {
             System.out.println("[Main Menu]");
@@ -27,30 +27,39 @@ public class Kiosk {
             }
 
             System.out.print("메뉴를 선택해주세요: ");
-            int categoryChoice = inputManager.selectMenu(3);
+            int inputMenuNum = inputManager.selectMenu(3);
 
-            if (categoryChoice == 1) {
-                choiceMenu = burger;
-            } else if (categoryChoice == 2) {
-                choiceMenu = drink;
-            } else if (categoryChoice == 3) {
-                choiceMenu = side;
-            } else if (categoryChoice == 0) {
+            if (inputMenuNum == 1) {
+                selectedCategory = burger;
+            } else if (inputMenuNum == 2) {
+                selectedCategory = drink;
+            } else if (inputMenuNum == 3) {
+                selectedCategory = side;
+            } else if (inputMenuNum == 0) {
                 break;
             }
-            System.out.printf("[  %8s  ]",menus.get(categoryChoice-1).getCategoryName() + " MENU");
-            for (int i = 0; i < choiceMenu.size(); i++) {
+            System.out.printf("[  %8s  ]",menus.get(inputMenuNum-1).getCategoryName() + " MENU");
+            for (int i = 0; i < selectedCategory.size(); i++) {
                 System.out.printf("\n%-2d. %-13s  | %4.1f  | %s"
                         , i + 1
-                        , choiceMenu.get(i).getName()
-                        , choiceMenu.get(i).getPrice()
-                        , choiceMenu.get(i).getDescription());
+                        , selectedCategory.get(i).getName()
+                        , selectedCategory.get(i).getPrice()
+                        , selectedCategory.get(i).getDescription());
             }
             System.out.print("주문하실 메뉴를 선택해주세요: ");
-            int menuChoice = inputManager.selectMenu(choiceMenu.size() + 1);
-            System.out.println("선택하신 메뉴 입니다."
-                    + "\n이름: " + choiceMenu.get(menuChoice).getName()
-                    + "\n가격: " + choiceMenu.get(menuChoice).getPrice());
+            int inputItemNum = inputManager.selectMenu(selectedCategory.size() + 1);
+            MenuItem selectedItem = selectedCategory.get(inputItemNum - 1);
+            System.out.print("선택하신 메뉴 입니다."
+                    + "\n이름: " + selectedItem.getName()
+                    + "\n가격: " + selectedItem.getPrice()
+                    + "\n장바구니에 추가 하시겠습니까?"
+                     + "\n 1.Yes    2.No");
+            int cartChoice = inputManager.selectMenu(2);
+            if (cartChoice == 1) {
+                cart.addCart(selectedItem);
+            } else if (cartChoice == 2) {
+                continue;
+            }
         }
     }
 }
