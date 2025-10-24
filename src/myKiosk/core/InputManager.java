@@ -6,11 +6,11 @@ import java.util.Scanner;
 public class InputManager {
     Scanner sc = new Scanner(System.in);
 
-    public int selectMenu(int menuCount) {
+    public int selectMenu(int maximumInput) {
         while (true) {
             try {
                 int input = sc.nextInt();
-                if(0 <= input && input <= menuCount) {
+                if(0 <= input && input <= maximumInput) {
                     return input;
                 } else {
                     throw new InputMismatchException();
