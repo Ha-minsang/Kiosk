@@ -1,17 +1,23 @@
 package myKiosk.customer;
 
 public enum CustomerType {
-    EMPLOYEE(0.3, "임직원"),
-    SOLDER(0.1, "군인"),
-    STUDENT(0.05, "학생"),
-    NORMAL(0, "일반 고객");
+    EMPLOYEE(1, 0.3, "임직원"),
+    SOLDER(2, 0.1, "군인"),
+    STUDENT(3, 0.05, "학생"),
+    NORMAL(4, 0, "해당 없음");
 
-    double discount;
-    String typeName;
+    final int typeNumber;
+    final double discount;
+    final String typeName;
 
-    CustomerType(double discount,  String typeName) {
+    CustomerType(int typeNumber, double discount,  String typeName) {
+        this.typeNumber = typeNumber;
         this.discount = discount;
         this.typeName = typeName;
+    }
+
+    public int getTypeNumber() {
+        return typeNumber;
     }
 
     public double getDiscount() {
