@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MenuManager {
-    private List<Menu> menuList = new ArrayList<Menu>();
-    private Menu burgerList = new Menu("Burger", new ArrayList<MenuItem>());    // Burger 메뉴들이 들어간 리스트
-    private Menu drinkList = new Menu("Drink",new ArrayList<MenuItem>());       // Drink 메뉴들이 들어간 리스트
-    private Menu sideList = new Menu("Side",new ArrayList<MenuItem>());         // Side 메뉴들이 들어간 리스트
+    private final List<Menu> menuList = new ArrayList<Menu>();
+    private final Menu burgerList = new Menu("Burger", new ArrayList<MenuItem>());    // Burger 메뉴들이 들어간 리스트
+    private final Menu drinkList = new Menu("Drink",new ArrayList<MenuItem>());       // Drink 메뉴들이 들어간 리스트
+    private final Menu sideList = new Menu("Side",new ArrayList<MenuItem>());         // Side 메뉴들이 들어간 리스트
 
     // Burger 메뉴들을 burgerList에 추가
     public void setupBurgerList(){
