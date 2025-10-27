@@ -22,12 +22,4 @@ public class MenuItem {
     public String getDescription() {
         return description;
     }
-
-    public String printMenu(int num) {
-        return num+1 + ". " + name + "| W" + price + " | " + description;
-    }
-
-    public String printChoice() {
-        return "Menu: " + name + "\nPrice: " + price + "\n" + description;
-    }
 }
