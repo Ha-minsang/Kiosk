@@ -30,5 +30,4 @@ public enum CustomerType {
     public String getTypeName() {
         return typeName;
     }
-
 }

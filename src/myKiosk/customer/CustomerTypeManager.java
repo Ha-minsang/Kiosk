@@ -1,0 +1,25 @@
+package myKiosk.customer;
+
+public class CustomerTypeManager {
+
+    // customerType 출력
+    public void printCustomerType() {
+        System.out.print("할인 유형을 선택해주세요: ");
+        int i = 1;
+        for (CustomerType customer : CustomerType.values()) {
+            System.out.println(i + ". " + customer.getTypeName());
+            i++;
+        }
+    }
+
+    public void discount(int customerTypeChoice, double sumPrice) {
+        double discountRate = 0.0;
+        for (CustomerType customer : CustomerType.values()) {
+            if (customer.getTypeNumber() == customerTypeChoice) {
+                discountRate = customer.getDiscount();
+            }
+        }
+        System.out.println("할인이 적용 되었습니다. 최종 금액 확인 후 결제를 진행해주세요.");
+        System.out.println("[Total]\n￦ " + (sumPrice * (1 - discountRate)));
+    }
+}
