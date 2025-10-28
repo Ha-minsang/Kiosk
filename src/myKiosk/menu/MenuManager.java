@@ -46,6 +46,14 @@ public class MenuManager {
         setupMenu();
     }
 
+    // MainMenu 출력
+    public void printMainMenu() {
+        System.out.println("[Main Menu]");
+        for (int i = 0; i < menuList.size(); i++) {
+            System.out.println(i + 1 + ". " + menuList.get(i).getCategoryName());
+        }
+    }
+
     // menuList 게터
     public List<Menu> getMenuList(){
         return this.menuList;

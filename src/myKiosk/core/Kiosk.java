@@ -36,10 +36,7 @@ public class Kiosk {
             showOrderMenu = this.cart.checkCartEmpty();
 
             // Main Menu 출력
-            System.out.println("[Main Menu]");
-            for (int i = 0; i < menus.size(); i++) {
-                System.out.println(i + 1 + ". " + menus.get(i).getCategoryName());
-            }
+            menuManager.printMainMenu();
 
             // cart에 담긴것이 있는 경우 Order Menu 출력
             if (showOrderMenu) {
