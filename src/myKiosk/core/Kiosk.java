@@ -39,14 +39,7 @@ public class Kiosk {
             menuManager.printMainMenu();
 
             // cart에 담긴것이 있는 경우 Order Menu 출력
-            if (showOrderMenu) {
-                System.out.println("""
-                        [Order Menu]
-                        4. Orders  | 장바구니를 확인 후 주문합니다.
-                        5. Cancel  | 진행중인 주문을 취소합니다.
-                        0. 종료     |
-                        """);
-            }
+            menuManager.printOrderMenu(showOrderMenu);
 
             // 메뉴 선택 입력
             System.out.print("메뉴를 선택해주세요: ");

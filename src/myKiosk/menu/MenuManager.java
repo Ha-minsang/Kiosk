@@ -46,14 +46,6 @@ public class MenuManager {
         setupMenu();
     }
 
-    // MainMenu 출력
-    public void printMainMenu() {
-        System.out.println("[Main Menu]");
-        for (int i = 0; i < menuList.size(); i++) {
-            System.out.println(i + 1 + ". " + menuList.get(i).getCategoryName());
-        }
-    }
-
     // menuList 게터
     public List<Menu> getMenuList(){
         return this.menuList;
@@ -72,5 +64,25 @@ public class MenuManager {
     // sideList 게터
     public List<MenuItem> getSideList(){
         return this.sideList.menuItems;
+    }
+
+    // MainMenu 출력
+    public void printMainMenu() {
+        System.out.println("[Main Menu]");
+        for (int i = 0; i < menuList.size(); i++) {
+            System.out.println(i + 1 + ". " + menuList.get(i).getCategoryName());
+        }
+    }
+
+    // OrderMenu 출력
+    public void printOrderMenu(boolean showOrderMenu) {
+        if (showOrderMenu) {
+            System.out.println("""
+                        [Order Menu]
+                        4. Orders  | 장바구니를 확인 후 주문합니다.
+                        5. Cancel  | 진행중인 주문을 취소합니다.
+                        0. 종료     |
+                        """);
+        }
     }
 }
