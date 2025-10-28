@@ -22,4 +22,9 @@ public class Cart {
     public List<MenuItem> getCart() {
         return this.cart;
     }
+
+    // cart가 비었는지 확인
+    public boolean checkCartEmpty() {
+        return this.cart.isEmpty();
+    }
 }

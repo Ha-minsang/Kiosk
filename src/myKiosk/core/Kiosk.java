@@ -6,12 +6,11 @@ import myKiosk.menu.Menu;
 import myKiosk.menu.MenuItem;
 import myKiosk.menu.MenuManager;
 
-import java.util.stream.IntStream;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Kiosk {
-    InputManager inputManager = new InputManager();
+    InputManager<Integer> inputManager = new InputManager<Integer>();
     MenuManager menuManager = new MenuManager();
     Cart cart = new Cart();
 
@@ -22,7 +21,7 @@ public class Kiosk {
         List<MenuItem> side = menuManager.getSideList();      // Side 메뉴 리스트
         List<Menu> menus = menuManager.getMenuList();
         List<MenuItem> selectedCategory = new ArrayList<MenuItem>();  // 선택한 카테고리의 메뉴 리스트
-        List<MenuItem> cartList = new ArrayList<MenuItem>();  // 장바구니
+        List<MenuItem> cart = new ArrayList<MenuItem>();  // 장바구니
         int mainMenuChoice = -1;                              // 메인 메뉴 선택시 입력 숫자
         int menuItemChoice = -1;                              // 주문할 메뉴 선택시 입력 숫자
         int orderChoice = -1;                                 // 결제 여부 선택시 입력 숫자
@@ -33,9 +32,8 @@ public class Kiosk {
         boolean showOrderMenu = false;                        // Order Menu 노출 여부
 
         while (true) {
-            // cartList를 get 해오고 값이 있는 경우 OrderMenu 출력
-            cartList = cart.getCart();
-            showOrderMenu = (cartList.isEmpty()) ? false : true;
+            // cart가 비었는지 확인
+            showOrderMenu = this.cart.checkCartEmpty();
 
             // Main Menu 출력
             System.out.println("[Main Menu]");
@@ -73,12 +71,12 @@ public class Kiosk {
             } else if (mainMenuChoice == 4) {
                 System.out.print("아래와 같이 주문하시겠습니까?\n"
                         + "\n[Orders]");
-                for (int i = 0; i < cartList.size(); i++) {
+                for (int i = 0; i < cart.size(); i++) {
                     System.out.printf("\n %-13s  | ￦%4.1f  | %s"
-                            , cartList.get(i).getName()
-                            , cartList.get(i).getPrice()
-                            , cartList.get(i).getDescription());
-                    sumPrice += cartList.get(i).getPrice();
+                            , cart.get(i).getName()
+                            , cart.get(i).getPrice()
+                            , cart.get(i).getDescription());
+                    sumPrice += cart.get(i).getPrice();
                 }
                 System.out.println("\n[Total]\n￦ " + sumPrice);
                 System.out.println("\n 1.Yes    2.No");
@@ -98,7 +96,7 @@ public class Kiosk {
                     }
                     System.out.println("할인이 적용 되었습니다. 최종 금액 확인 후 결제를 진행해주세요.");
                     System.out.println("[Total]\n￦ " + (sumPrice * (1 - discountRate)));
-                    cart.clearCart();
+                    this.cart.clearCart();
                     continue;
                 } else if (orderChoice == 2) {
                     System.out.println("취소하였습니다.");
@@ -107,7 +105,7 @@ public class Kiosk {
 
             } else if (mainMenuChoice == 5) {
                 System.out.println("장바구니를 초기화 합니다.");
-                cart.clearCart();
+                this.cart.clearCart();
                 continue;
             } else if (mainMenuChoice == 0) {
                 break;
@@ -123,7 +121,7 @@ public class Kiosk {
                         selectedCategory.get(i).getDescription());
             }
 
-           // IntStream 활용 (변경 후 코드)
+//            IntStream 활용 (변경 후 코드)
 //            List<MenuItem> finalSelectedCategory = selectedCategory;
 //            IntStream.range(0, selectedCategory.size())
 //            .forEach(i -> {
@@ -153,7 +151,7 @@ public class Kiosk {
 
             if (cartChoice == 1) {
                 System.out.println(selectedMenuItem.getName() + "가 장바구니에 추가되었습니다.");
-                cart.addCart(selectedMenuItem);
+                this.cart.addCart(selectedMenuItem);
             } else if (cartChoice == 2) {
                 continue;
             }
