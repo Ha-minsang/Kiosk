@@ -3,7 +3,7 @@ package myKiosk.core;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class InputManager {
+public class InputManager<T> {
     Scanner sc = new Scanner(System.in);
 
     public int selectMenu(int maximumInput) {
