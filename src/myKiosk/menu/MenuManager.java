@@ -2,6 +2,7 @@ package myKiosk.menu;
 
 import myKiosk.cart.Cart;
 import myKiosk.core.InputManager;
+import myKiosk.core.PrintManager;
 import myKiosk.customer.CustomerTypeManager;
 
 import java.util.ArrayList;
@@ -10,9 +11,10 @@ import java.util.List;
 
 public class MenuManager {
     private final Cart cart;
-
-    public MenuManager(Cart cart) {
+    private final PrintManager printManager;
+    public MenuManager(Cart cart, PrintManager printManager) {
         this.cart = cart;
+        this.printManager = printManager;
     }
 
     CustomerTypeManager customerTypeManager = new CustomerTypeManager();
@@ -64,82 +66,51 @@ public class MenuManager {
         return this.menuList;
     }
 
-    // MainMenu 출력
-    public void printMainMenu() {
-        System.out.println("[Main Menu]");
-        for (int i = 0; i < menuList.size(); i++) {
-            System.out.println(i + 1 + ". " + menuList.get(i).getCategoryName());
-        }
-    }
-
-    // OrderMenu 출력
-    public void printOrderMenu(boolean showOrderMenu) {
-        if (showOrderMenu) {
-            System.out.println("""
-                    [Order Menu]
-                    4. Orders  | 장바구니를 확인 후 주문합니다.
-                    5. Cancel  | 진행중인 주문을 취소합니다.
-                    """);
-        }
-    }
-
-    // menuItems 출력
-    public void printMenuItems(List<MenuItem> selectedCategory) {
-        System.out.printf("[  %8s  ]", (((Menu)selectedCategory).getCategoryName()) + " MENU");
-        for (int i = 0; i < selectedCategory.size(); i++) {
-            System.out.printf("\n%-2d. %-13s  | ￦%4.1f  | %s",
-                    i + 1,
-                    selectedCategory.get(i).getName(),
-                    selectedCategory.get(i).getPrice(),
-                    selectedCategory.get(i).getDescription());
-        }
-    }
-
-    // IntStream 활용 (변경 후 코드 / 과제에 스트림으로 변환하여라고 기재되어있어 따로 코딩 후 주석 처리 함)
-//            List<MenuItem> finalSelectedCategory = selectedCategory;
-//            IntStream.range(0, selectedCategory.size())
-//            .forEach(i -> {
-//                System.out.printf("\n%-2d. %-13s  | ￦%4.1f  | %s",
-//                        i + 1,
-//                        finalSelectedCategory.get(i).getName(),
-//                        finalSelectedCategory.get(i).getPrice(),
-//                        finalSelectedCategory.get(i).getDescription());
-//          });
-
     // 선택한 카테고리에 따른 리스트 반환
-    public Menu selectCategory(int mainMenuChoice) {
+    public List<MenuItem> selectCategory(int mainMenuChoice) {
         if (mainMenuChoice == 1) {
-            return burgerList;
+            return burgerList.menuItems;
         } else if (mainMenuChoice == 2) {
-            return drinkList;
+            return drinkList.menuItems;
         } else if (mainMenuChoice == 3) {
-            return sideList;
+            return sideList.menuItems;
         } else {
             throw new InputMismatchException("오류! 입력될수 없는 값입니다: " + mainMenuChoice);
         }
     }
 
-    // Order Menu 진행
-    public void selectOrderMenu(double sumPrice) {
+    public void selectMenuItem(List<MenuItem> selectedCategory, int mainMenuChoice) {
         while (true) {
-            System.out.print("아래와 같이 주문하시겠습니까?");
-            cart.printCart();
-            System.out.println("\n 1.Yes    2.No\n" +
-                    "0. 뒤로가기\n입력: ");
+            if (!(mainMenuChoice == 1 || mainMenuChoice == 2 || mainMenuChoice == 3)) {
+                throw new InputMismatchException("오류! 입력될수 없는 값입니다: " + mainMenuChoice);
+            }
 
-            int orderChoice = inputManager.inputMenuNumber(2);
-            if (orderChoice == 0) {
+            // 해당 카테고리의 menuItem 출력
+            // 1.Burger 2.Drink 3.Side
+            selectedCategory = selectCategory(mainMenuChoice);
+            printManager.printMenuItems(mainMenuChoice, selectedCategory, menuList);
+            System.out.println("\n0 . 뒤로가기");
+
+            // 주문할 menuItem 번호 입력
+            System.out.print("\n주문하실 메뉴를 선택해주세요: ");
+            int menuItemChoice = inputManager.inputMenuNumber(0, selectedCategory.size());
+
+            // 0. 뒤로가기
+            if (menuItemChoice == 0) {
                 break;
             }
-            if (orderChoice == 1) {
-                customerTypeManager.printCustomerType();
-                int customerTypeChoice = inputManager.inputMenuNumber(4);
-                customerTypeManager.discount(customerTypeChoice, sumPrice);
-                cart.clearCart();
-                break;
-            } else if (orderChoice == 2) {
-                System.out.println("취소하였습니다.");
+
+            // menuItem 선택시 cart 추가 여부 확인
+            MenuItem selectedMenuItem = selectedCategory.get(menuItemChoice - 1);
+            printManager.printSelectedMenuItem(selectedMenuItem);
+            int cartChoice = inputManager.inputMenuNumber(0, 2);
+
+            // 1. cart에 추가
+            if (cartChoice == 1) {
+                cart.askAddToCart(cartChoice, selectedMenuItem);
             }
+
+            // '0. 뒤로가기' 또는 '2. 취소' 선택시 메뉴 선택으로 되돌아감
         }
     }
 }

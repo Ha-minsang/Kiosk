@@ -6,11 +6,11 @@ import java.util.Scanner;
 public class InputManager<T> {
     Scanner sc = new Scanner(System.in);
 
-    public int inputMenuNumber(int maximumInput) {
+    public int inputMenuNumber(int minimumInput, int maximumInput) {
         while (true) {
             try {
                 int input = sc.nextInt();
-                if(0 <= input && input <= maximumInput) {
+                if(minimumInput <= input && input <= maximumInput) {
                     return input;
                 } else {
                     throw new InputMismatchException();
@@ -23,14 +23,14 @@ public class InputManager<T> {
     }
 
     // 메뉴 선택
-    public int selectMainMenu(boolean showOrderMenu) {
+    public int selectMainMenu(boolean skipOrderMenu) {
         System.out.print("메뉴를 선택해주세요: ");
-        if (showOrderMenu) {
+        if (skipOrderMenu) {
             // Order Menu 출력시 최대 입력 가능 값 5
-            return inputMenuNumber(5);
+            return inputMenuNumber(0, 3);
         } else {
             // Order Menu 미출력시 최대 입력 가능 값 3
-            return inputMenuNumber(3);
+            return inputMenuNumber(0, 5);
         }
     }
 }
