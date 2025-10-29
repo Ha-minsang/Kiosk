@@ -39,11 +39,10 @@ public class Cart {
         for (MenuItem menuItem : cart) {
             sumPrice += menuItem.getPrice();
         }
-        return sumPrice;
+        return Math.ceil(sumCartPrice()*10)/10;
     }
 
     public void askAddToCart(int cartChoice, MenuItem selectedMenuItem) {
-        if (cartChoice == 1) {
             for (MenuItem menuItem : cart) {
                 if (menuItem.equals(selectedMenuItem)) {
 
@@ -51,16 +50,14 @@ public class Cart {
             }
             addCart(selectedMenuItem);
             System.out.println("장바구니에" + selectedMenuItem.getName() + "가 추가되었습니다.");
-        } else if (cartChoice == 2) {
-            System.out.println("취소하였습니다.");
-        }
+
     }
 
     public void selectCartMenu() {
         while (true) {
             double sumPrice = sumCartPrice();
             printCart(sumPrice);
-            System.out.println("1. 주문하기   2. 품목 삭제하기\n0. 뒤로가기\n입력: ");
+            System.out.print("1. 주문하기   2. 품목 삭제하기\n0. 뒤로가기\n입력: ");
             int cartChoice = 0;
             cartChoice = inputManager.inputMenuNumber(0, 2);
             if (cartChoice == 0) {
@@ -88,7 +85,7 @@ public class Cart {
         System.out.print("아래와 같이 주문하시겠습니까?");
         double sumPrice = sumCartPrice();
         printCart(sumPrice);
-        System.out.print("\n 1.Yes    2.No\n" +
+        System.out.print("\n1.Yes    2.No\n" +
                 "0. 뒤로가기\n입력: ");
 
         int orderChoice = inputManager.inputMenuNumber(0, 2);

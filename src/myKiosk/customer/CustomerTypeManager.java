@@ -20,6 +20,7 @@ public class CustomerTypeManager {
             }
         }
         System.out.println("할인이 적용 되었습니다. 최종 금액 확인 후 결제를 진행해주세요.");
-        System.out.println("[Total]\n￦ " + (sumPrice * (1 - discountRate)));
+        // 소수점 2자리까지 표시
+        System.out.println("[Total]\n￦ " + Math.ceil((sumPrice * (1 - discountRate)) * 100) / 100);
     }
 }
