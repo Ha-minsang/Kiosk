@@ -67,6 +67,18 @@ public class MenuManager {
         return this.menuList;
     }
 
+    // 메뉴 선택
+    public int selectMainMenu(boolean skipOrderMenu) {
+        System.out.print("메뉴를 선택해주세요: ");
+        if (skipOrderMenu) {
+            // Order Menu 출력시 최대 입력 가능 값 5
+            return inputManager.inputMenuNumber(0, 3);
+        } else {
+            // Order Menu 미출력시 최대 입력 가능 값 3
+            return inputManager.inputMenuNumber(0, 5);
+        }
+    }
+
     // 선택한 카테고리에 따른 리스트 반환
     public List<MenuItem> selectCategory(int mainMenuChoice) {
         if (mainMenuChoice == 1) {
@@ -80,7 +92,8 @@ public class MenuManager {
         }
     }
 
-    public void selectMenuItem(List<MenuItem> selectedCategory, int mainMenuChoice) {
+    // 선택한 카테고리에 따른 실행
+    public void selectCategory(List<MenuItem> selectedCategory, int mainMenuChoice) {
         while (true) {
             if (!(mainMenuChoice == 1 || mainMenuChoice == 2 || mainMenuChoice == 3)) {
                 throw new InputMismatchException("오류! 입력될수 없는 값입니다: " + mainMenuChoice);
@@ -102,13 +115,13 @@ public class MenuManager {
             }
 
             // menuItem 선택시 cart 추가 여부 확인
-            CartItem selectedMenuItem = new CartItem(selectedCategory.get(menuItemChoice - 1), 1);
+            CartItem selectedMenuItem = new CartItem(selectedCategory.get(menuItemChoice - 1));
             printManager.printSelectedMenuItem(selectedMenuItem);
             int cartChoice = inputManager.inputMenuNumber(0, 2);
 
             // 1. cart에 추가
             if (cartChoice == 1) {
-                cart.askAddToCart(cartChoice, selectedMenuItem);
+                cart.addCart(selectedMenuItem);
             }
 
             // '0. 뒤로가기' 또는 '2. 취소' 선택시 메뉴 선택으로 되돌아감

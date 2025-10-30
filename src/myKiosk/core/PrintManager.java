@@ -8,6 +8,7 @@ import myKiosk.menu.MenuManager;
 import java.util.List;
 
 public class PrintManager {
+
     // MainMenu 출력
     public void printMainMenu(List<Menu> menus) {
         System.out.println("[Main Menu]");
@@ -59,5 +60,12 @@ public class PrintManager {
                 "\n 1.Yes    2.No" +
                 "\n 0. 뒤로가기" +
                 "\n 숫자를 입력해주세요: ");
+    }
+
+    // 할인된 금액 출력
+    public void printDiscountPrice(double sumPrice) {
+        System.out.println("할인이 적용 되었습니다. 최종 금액 확인 후 결제를 진행해주세요.");
+        System.out.println("[Total]\n￦ " + sumPrice);
+        System.out.println("\n처음 화면으로 돌아갑니다.\n");
     }
 }

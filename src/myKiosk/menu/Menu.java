@@ -12,6 +12,7 @@ public class Menu {
         this.menuItems = menuItems;
     }
 
+    // categoryName 게터
     public String getCategoryName(){
         return categoryName;
     }

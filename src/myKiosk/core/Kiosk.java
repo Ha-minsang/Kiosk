@@ -14,13 +14,18 @@ public class Kiosk {
     private PrintManager printManager =  new PrintManager();
     private MenuManager menuManager = new MenuManager(cart, printManager);
 
+    private List<MenuItem> selectedCategory = new ArrayList<MenuItem>(); // 선택한 카테고리의 메뉴 리스트
+    private int mainMenuChoice = -1;                                     // 메인 메뉴 선택시 입력 숫자
+    private boolean skipOrderMenu = true;                                // Order Menu 노출 여부
 
     public void start() {
+        // menuManager에서 menuItem들 추가 및 menuList 세팅
         menuManager.setupMenuList();
+
+        // menuList 받아와 menus에 덮어쓰기
         List<Menu> menus = menuManager.getMenuList();
-        List<MenuItem> selectedCategory = new ArrayList<MenuItem>(); // 선택한 카테고리의 메뉴 리스트
-        int mainMenuChoice = -1;                                     // 메인 메뉴 선택시 입력 숫자
-        boolean skipOrderMenu = true;                                // Order Menu 노출 여부
+
+
 
         //키오스크 실행
         System.out.println("키오스크를 실행합니다.");
@@ -39,11 +44,12 @@ public class Kiosk {
             System.out.println("0. 종료");
 
             // 메뉴 선택 입력
-            mainMenuChoice = inputManager.selectMainMenu(skipOrderMenu);
+            mainMenuChoice = menuManager.selectMainMenu(skipOrderMenu);
 
             // 0. 종료를 선택하면 키오스크 종료
-            if (mainMenuChoice == 0)
+            if (mainMenuChoice == 0) {
                 break;
+            }
 
             // 4. Order 메뉴 진행
             if (mainMenuChoice == 4) {
@@ -59,7 +65,7 @@ public class Kiosk {
             }
 
             // 1~3 카테고리 선택시 menuItem을 선택해 cart에 담는 메서드 실행
-            menuManager.selectMenuItem(selectedCategory, mainMenuChoice);
+            menuManager.selectCategory(selectedCategory, mainMenuChoice);
         }
 
         // 반복문이 종료되면 키오스크 종료
