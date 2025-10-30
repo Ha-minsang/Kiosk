@@ -4,7 +4,7 @@ public class CustomerTypeManager {
 
     // customerType 출력
     public void printCustomerType() {
-        System.out.print("할인 유형을 선택해주세요: ");
+        System.out.print("\n할인 유형을 선택해주세요: \n");
         int i = 1;
         for (CustomerType customer : CustomerType.values()) {
             System.out.println(i + ". " + customer.getTypeName());

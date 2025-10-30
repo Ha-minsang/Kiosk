@@ -11,11 +11,11 @@ import java.util.List;
 public class Cart {
     InputManager inputManager = new InputManager();
     CustomerTypeManager customerTypeManager = new CustomerTypeManager();
-    List<MenuItem> cart = new ArrayList<MenuItem>();
+    List<CartItem> cart = new ArrayList<CartItem>();
     PrintManager printManager = new PrintManager();
 
     // cart에 선택한 menuItem 추가
-    public void addCart(MenuItem menuItem) {
+    public void addCart(CartItem menuItem) {
         this.cart.add(menuItem);
     }
 
@@ -25,7 +25,7 @@ public class Cart {
     }
 
     // 게터
-    public List<MenuItem> getCart() {
+    public List<CartItem> getCart() {
         return this.cart;
     }
 
@@ -36,25 +36,33 @@ public class Cart {
 
     public double sumCartPrice() {
         double sumPrice = 0.0;
-        for (MenuItem menuItem : cart) {
-            sumPrice += menuItem.getPrice();
+        for (CartItem menuItem : cart) {
+            sumPrice += (menuItem.getPrice()) * (menuItem.getQuantity());
         }
-        return Math.ceil(sumCartPrice()*10)/10;
+        return Math.ceil(sumPrice * 10) / 10;
     }
 
-    public void askAddToCart(int cartChoice, MenuItem selectedMenuItem) {
-            for (MenuItem menuItem : cart) {
-                if (menuItem.equals(selectedMenuItem)) {
-
-                }
+    public void askAddToCart(int cartChoice, CartItem selectedMenuItem) {
+        boolean addToCart = true;
+        for (CartItem menuItem : cart) {
+            if(menuItem.getName().equals(selectedMenuItem.getName())) {
+                menuItem.setQuantity(menuItem.getQuantity() + 1);
+                addToCart = false;
             }
+        }
+        if(addToCart) {
             addCart(selectedMenuItem);
-            System.out.println("장바구니에" + selectedMenuItem.getName() + "가 추가되었습니다.");
+        }
+        System.out.println("\n장바구니에 " + selectedMenuItem.getName() + "가 추가되었습니다.\n");
 
     }
 
     public void selectCartMenu() {
         while (true) {
+            if (cart.isEmpty()) {
+                System.out.println("장바구니에 상품이 없습니다.\n");
+                break;
+            }
             double sumPrice = sumCartPrice();
             printCart(sumPrice);
             System.out.print("1. 주문하기   2. 품목 삭제하기\n0. 뒤로가기\n입력: ");
@@ -67,6 +75,9 @@ public class Cart {
                 break;
             } else if (cartChoice == 2) {
                 while (true) {
+                    if (cart.isEmpty()) {
+                        break;
+                    }
                     sumPrice = sumCartPrice();
                     printCart(sumPrice);
                     System.out.print("삭제하실 품목의 번호를 입력해주세요.\n0. 뒤로가기\n입력: ");
@@ -101,7 +112,11 @@ public class Cart {
 
 
     public void deleteCart(int inputNumber) {
-        cart.remove(inputNumber-1);
+        if (cart.get(inputNumber-1).getQuantity() == 1) {
+            cart.remove(inputNumber - 1);
+        } else {
+            cart.get(inputNumber - 1).setQuantity(cart.get(inputNumber-1).getQuantity()-1);
+        }
 
         // 과제에서 stream으로 코딩하라 해서 코딩후 주석처리함
 //        cart.stream()
@@ -113,14 +128,19 @@ public class Cart {
 
     // cart에 있는 menuItem 출력
     public void printCart(double sumPrice) {
+        if (cart.isEmpty()) {
+            System.out.println("장바구니에 상품이 없습니다.");
+            return;
+        }
         int i = 1;
         System.out.println("\n[Orders]");
-        for (MenuItem menuItem : getCart()) {
-            System.out.printf("%-2d. %-13s  | ￦%4.1f  | %s\n",
-                    i ,
+        for (CartItem menuItem : getCart()) {
+            System.out.printf("%-2d. %-13s  | ￦%4.1f  | %4d%1s\n",
+                    i,
                     menuItem.getName(),
                     menuItem.getPrice(),
-                    menuItem.getDescription());
+                    menuItem.getQuantity(),
+                    "개");
             i++;
         }
         System.out.println("\n[Total]\n￦ " + sumPrice);

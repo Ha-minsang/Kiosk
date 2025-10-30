@@ -1,6 +1,7 @@
 package myKiosk.menu;
 
 import myKiosk.cart.Cart;
+import myKiosk.cart.CartItem;
 import myKiosk.core.InputManager;
 import myKiosk.core.PrintManager;
 import myKiosk.customer.CustomerTypeManager;
@@ -101,7 +102,7 @@ public class MenuManager {
             }
 
             // menuItem 선택시 cart 추가 여부 확인
-            MenuItem selectedMenuItem = selectedCategory.get(menuItemChoice - 1);
+            CartItem selectedMenuItem = new CartItem(selectedCategory.get(menuItemChoice - 1), 1);
             printManager.printSelectedMenuItem(selectedMenuItem);
             int cartChoice = inputManager.inputMenuNumber(0, 2);
 
